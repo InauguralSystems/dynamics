@@ -157,7 +157,7 @@ define frame_advance(sim) as:
     # History bound — display path only (sim.cap > 0). Never reached in
     # auto/dump mode, whose cap is 0.
     if sim.cap > 0 and (len of sim.pts) >= (sim.cap * 2):
-        sim.pts is list_slice of [sim.pts, (len of sim.pts) - sim.cap, len of sim.pts]
+        sim.pts is sim.pts[-sim.cap:]
     sim.frame is sim.frame + 1
     return sim
 

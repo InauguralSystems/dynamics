@@ -35,7 +35,7 @@ print of f"FRAMES {FRAMES}"
 # 3. the trim is display-only: what is retained is exactly the tail of
 # the uncapped run, and it still covers the full draw window.
 n is len of trimmed.pts
-tail is list_slice of [full.pts, (len of full.pts) - n, len of full.pts]
+tail is full.pts[(len of full.pts) - n:]
 same is 1
 i is 0
 loop while i < n:

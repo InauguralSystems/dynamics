@@ -1,6 +1,6 @@
 # Standalone launcher for the orbit lab (fleet UI ladder rung 1).
 #
-#   make gfx -C <EigenScript>        # once, to get a gfx-capable build
+#   make -C <EigenScript>        # once, to get a gfx-capable build
 #   eigenscript orbit_main.eigs      # opens the phase-portrait window
 #
 # The lab logic lives in orbit.eigs (a lib/ui front-end over the pure

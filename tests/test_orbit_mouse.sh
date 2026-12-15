@@ -38,7 +38,7 @@ PROBE_RC=0
 PROBE_OUT=$("${RUN[@]}" "$EIGS" "$TMP/gfxprobe.eigs" 2>&1) || PROBE_RC=$?
 if [ "$PROBE_RC" -ne 0 ] || ! echo "$PROBE_OUT" | grep -qx "GFXOK"; then
     if echo "$PROBE_OUT" | grep -q "undefined variable 'gfx_open'"; then
-        echo "SKIP: runtime is not gfx-capable (build with 'make gfx') — mouse oracle not run"
+        echo "SKIP: runtime is not gfx-capable (build with 'make') — mouse oracle not run"
         exit 2
     fi
     echo "FAIL: gfx probe could not open a window — probe output:"

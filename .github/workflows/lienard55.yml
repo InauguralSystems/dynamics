@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           git clone https://github.com/InauguralSystems/eigenscript.git /tmp/eigenscript
           git -C /tmp/eigenscript checkout 4a3a5c1941568e9bc562c7c8221cff22dc8ba697
-          make -C /tmp/eigenscript gfx CC=gcc 2>&1 | tee eigenscript-build.log
+          make -C /tmp/eigenscript build CC=gcc 2>&1 | tee eigenscript-build.log
           sha256sum /tmp/eigenscript/build/release/eigenscript | tee -a eigenscript-build.log
           grep '^c5c288bc5907fe323fcaff83ff06c7f50c8d1ca0f860e94d3366c9ad226277d6 ' eigenscript-build.log
       - name: Frozen item 3

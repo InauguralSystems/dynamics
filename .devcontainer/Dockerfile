@@ -5,11 +5,10 @@
 # so the tag below IS the version pin — bump EIGS_REF to move the runtime.
 #
 # Since the orbit-lab window (fleet UI ladder rung 1, dynamics#20) the image
-# builds the *gfx* variant (a strict superset of headless — it runs the
-# headless suite fine) and ships SDL2 + Xvfb, so the UI oracle
+# builds the hosted release and ships SDL2 + Xvfb, so the UI oracle
 # (tests/test_orbit_oracle.sh) can open the real window in CI. SDL2 is
 # dlopen'd at runtime, so building gfx needs no -dev headers — only libsdl2
-# to *run* it. The gfx binary resolves its stdlib relative to itself, so the
+# to *run* it. The release binary resolves its stdlib relative to itself, so the
 # source tree stays at /opt/eigenscript with src/ on PATH (the Tidepool
 # devcontainer pattern).
 #
@@ -42,12 +41,12 @@ RUN apt-get update \
         xvfb \
  && rm -rf /var/lib/apt/lists/*
 
-# Full EigenScript source at the pinned tag; build the gfx variant (the
+# Full EigenScript source at the pinned tag; build the release (the
 # binary hard-links to src/eigenscript, which finds lib/ next to it).
 ARG EIGS_REF=phase2-consumers-3
 RUN git clone --depth 1 --branch "${EIGS_REF}" \
         https://github.com/InauguralSystems/EigenScript.git /opt/eigenscript \
- && make -C /opt/eigenscript gfx CC=gcc
+ && make -C /opt/eigenscript build CC=gcc
 
 ENV PATH="/opt/eigenscript/src:${PATH}"
 WORKDIR /workspaces/dynamics

@@ -80,7 +80,7 @@ EOF
 PROBE_OUT=$( (ulimit -v $VCAP; $XVFB "$EIGS" "$TMP/gfxprobe.eigs" 2>&1) || true)
 if ! echo "$PROBE_OUT" | grep -q "GFXOK"; then
     if echo "$PROBE_OUT" | grep -q "undefined variable 'gfx_open'"; then
-        echo "SKIP: runtime is not gfx-capable (build with 'make gfx') — memory gate not run"
+        echo "SKIP: runtime is not gfx-capable (build with 'make') — memory gate not run"
         exit 2
     fi
     echo "FAIL: gfx probe could not open a window — probe output:"

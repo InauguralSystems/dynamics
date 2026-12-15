@@ -90,7 +90,7 @@ forcing functions), each exercising a different observer sub-surface:
   the control column — showing the bifurcation diagram of the logistic map
   (below). Same window, same theme, same app loop; the phase portrait is what
   it opens on, so nothing above changed.
-  Run: `eigenscript orbit_main.eigs` (needs a gfx-capable build: `make gfx`
+  Run: `eigenscript orbit_main.eigs` (needs a gfx-capable build: `make`
   in the EigenScript repo). Palette lives in `orbit_theme.eigs`
   (DeslanStudio in-place theme-apply pattern).
 

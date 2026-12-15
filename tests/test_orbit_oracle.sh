@@ -7,7 +7,7 @@
 # Also validates the checker itself with a planted fault (a headless run
 # at a different zeta MUST differ), so a broken diff can't go green.
 #
-# Needs a gfx-capable EigenScript (make gfx) and a display; without a
+# Needs a gfx-capable EigenScript (make) and a display; without a
 # DISPLAY it self-wraps the gfx runs in xvfb-run. Exits 2 (= failure in
 # CI, skip locally) when the runtime has no gfx builtins, so the UI
 # oracle can never be silently dropped from a gfx-capable environment.
@@ -37,7 +37,7 @@ EOF
 PROBE_OUT=$($XVFB "$EIGS" "$TMP/gfxprobe.eigs" 2>&1 || true)
 if ! echo "$PROBE_OUT" | grep -q "GFXOK"; then
     if echo "$PROBE_OUT" | grep -q "undefined variable 'gfx_open'"; then
-        echo "SKIP: runtime is not gfx-capable (build with 'make gfx') — UI oracle not run"
+        echo "SKIP: runtime is not gfx-capable (build with 'make') — UI oracle not run"
         exit 2
     fi
     # gfx builtins exist (or the probe died before the interpreter ran):

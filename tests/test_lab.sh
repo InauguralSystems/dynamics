@@ -12,10 +12,9 @@ echo "$OUT"
 
 echo "$OUT" | grep -q "DONE"            || { echo "FAIL: physics.eigs did not finish"; exit 1; }
 echo "$OUT" | grep -q "DIVERGES"        || { echo "FAIL: no divergence detected for zeta<0"; exit 1; }
-echo "$OUT" | grep -q "x OSCILLATES"    || { echo "FAIL: no oscillation detected for underdamped zeta"; exit 1; }
-# Check each zeta row on its own: the critical/overdamped rows (zeta>=1) must
-# read exactly "settles" with x:osc unset. Counting "settles" anywhere was
-# satisfied by the underdamped rows' "x OSCILLATES, energy settles".
+echo "$OUT" | grep -q "x OSCILLATES"    || { echo "FAIL: no oscillation detected for undamped zeta=0"; exit 1; }
+# Check each row separately. Only zeta=0 should read "x OSCILLATES".
+# The damped swings at 0.1 and 0.4 now share the zeta>=1 fallback.
 printf '%s\n' "$OUT" | python3 tests/check_physics_sweep.py
 
 echo "PASS: physics zeta-sweep produces the expected regime spectrum"

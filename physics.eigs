@@ -5,11 +5,12 @@
 # classify each trajectory:
 #
 #   energy  E = ½v² + ½x²   — the Lyapunov scalar → improving / converged
-#   displacement x          — the oscillation scalar → oscillating
+#   displacement x          — repeated swings → oscillating if sustained
 #
 # The damping ratio ζ sweeps the whole predicate space, and — the point — the
 # observer's verdict on the SAME system differs by what you observe:
-#   ζ in (0,1): energy CONVERGES while x OSCILLATES.
+#   ζ = 0.1, 0.4: x crosses zero with shrinking amplitude. Since v0.49,
+#       the observer excludes these damped swings from "oscillating".
 #   ζ = 0:      energy is ~conserved (never converges) while x OSCILLATES.
 #   ζ >= 1:     both settle monotonically, no oscillation.
 #   ζ < 0:      energy GROWS (diverges).
@@ -123,6 +124,8 @@ print of ""
 print of "  zeta     | E:osc conv div grew | x:osc conv div | reading"
 for z in [-0.05, 0.0, 0.1, 0.4, 1.0, 2.0]:
     p is profile of [z, 64]
+    # "settles" means no net energy growth and no x:osc report.
+    # Neither quantity has to reach "converged" within these 64 frames.
     reading is "settles"
     if p[6] == 1:
         reading is "DIVERGES (energy grew)"

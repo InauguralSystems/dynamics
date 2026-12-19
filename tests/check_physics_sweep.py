@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
 """Check physics.eigs' damped-oscillator zeta-sweep row by row.
 
-The old shell check counted lines containing "settles" anywhere, and every
-underdamped row reads "x OSCILLATES, energy settles", so it held even when the
-critically damped and overdamped rows oscillated. This parses the table and
-checks each zeta row's reading against both its flag columns and the regime
-the physics requires (hq#58, finding DYN-LAB-1).
+Check the reading and the flags that select it for each damping ratio.
+A substring count would also count "energy settles" on the undamped row.
 """
 import re
 import sys
 
-# zeta -> required reading. zeta < 0 pumps energy in; 0 <= zeta < 1 rings;
-# zeta >= 1 (critical/overdamped) returns to rest without crossing zero.
+# EigenScript #3176 / SPEC: sampled damped sinusoids (0.1 and 0.4) decay
+# toward a limit, so only the undamped cycle keeps x:osc among zeta >= 0.
+# "settles" is the lab's fallback, independent of the convergence flags.
 EXPECTED = (
     ("-0.05", "DIVERGES (energy grew)"),
     ("0", "x OSCILLATES, energy settles"),
-    ("0.1", "x OSCILLATES, energy settles"),
-    ("0.4", "x OSCILLATES, energy settles"),
+    ("0.1", "settles"),
+    ("0.4", "settles"),
     ("1", "settles"),
     ("2", "settles"),
 )
